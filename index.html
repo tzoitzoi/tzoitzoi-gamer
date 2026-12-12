@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TzoiTzoi Gamer — Gaming · Twitch · Community</title>
+    <style>
+        :root {
+            --bg-primary: #0e0e10;
+            --bg-elevated: #18181b;
+            --bg-card: #1f1f23;
+            --border-subtle: #2e2e35;
+            --text-main: #efeff1;
+            --text-muted: #adadb8;
+            --twitch-purple: #9146ff;
+            --twitch-purple-hover: #772ce8;
+            --twitch-accent: #bf94ff;
+            --gamer-green: #10b981;
+            --gamer-green-soft: rgba(16, 185, 129, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(145, 70, 255, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.12), transparent 45%);
+        }
+
+        .container {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            flex: 1;
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text-main);
+        }
+
+        .domain-pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--twitch-accent);
+            background: rgba(145, 70, 255, 0.15);
+            border: 1px solid rgba(145, 70, 255, 0.35);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gamer-green-soft);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.1rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--gamer-green);
+            box-shadow: 0 0 8px var(--gamer-green);
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: var(--twitch-accent);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--twitch-purple);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.85rem 1.6rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--twitch-purple-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.85rem 1.6rem;
+            border-radius: 8px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gamer-green);
+            background: var(--bg-elevated);
+        }
+
+        /* Coming Soon Banner */
+        .coming-soon-box {
+            background: linear-gradient(135deg, rgba(145, 70, 255, 0.14), rgba(16, 185, 129, 0.10));
+            border: 1px solid rgba(145, 70, 255, 0.35);
+            border-radius: 16px;
+            padding: 2.25rem 2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .coming-soon-box h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
+
+        .coming-soon-box p {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+        }
+
+        /* Info Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.6rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="https://tzoitzoi.com" class="back-link">&larr; Back to TzoiTzoi Hub</a>
+            <span class="domain-pill">gamer.tzoitzoi.com</span>
+        </div>
+
+        <header class="hero">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                New Live Streams Coming Soon
+            </div>
+            <h1>TzoiTzoi Gamer</h1>
+            <div class="subtitle">Gaming · Twitch · Community</div>
+            <p>
+                We are gearing up for new live streams, gameplay sessions, and chill community hangouts. Follow the channel to get notified as soon as we go live.
+            </p>
+            <div class="actions">
+                <a href="https://www.twitch.tv/tzoitzoi" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    Follow on Twitch
+                </a>
+                <a href="https://labs.tzoitzoi.com" class="btn-secondary">
+                    Visit TzoiTzoi Labs
+                </a>
+            </div>
+        </header>
+
+        <section class="coming-soon-box">
+            <h2>Back Live Soon</h2>
+            <p>
+                Currently preparing the next stream setup and schedule. Hit follow on <strong>twitch.tv/tzoitzoi</strong> so you don't miss the next live session.
+            </p>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Live Streams</h3>
+                <p>Gameplay sessions, variety gaming, and live chat interaction coming soon to twitch.tv/tzoitzoi.</p>
+            </div>
+            <div class="card">
+                <h3>Community</h3>
+                <p>A welcoming space to hang out, share clips and game recommendations, and grow together.</p>
+            </div>
+            <div class="card">
+                <h3>One Identity</h3>
+                <p>Part of the TzoiTzoi universe — connecting gaming on gamer.tzoitzoi.com with AI &amp; automation on labs.tzoitzoi.com.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2026 TzoiTzoi. All rights reserved.
+    </footer>
+</body>
+</html>
